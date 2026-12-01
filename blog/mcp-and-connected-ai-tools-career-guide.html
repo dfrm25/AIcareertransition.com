@@ -116,6 +116,13 @@
       </div>
     </section>
 
+    <section style="margin-bottom: var(--space-2xl);">
+      <h2 style="font-size: 1.35rem; margin-bottom: var(--space-md);">Under the hood: the tool-call loop</h2>
+      <p style="line-height: 1.8; color: var(--color-text-secondary);">Every connector rests on the same four steps. The app tells the model which tools exist. The model asks for one by name with specific inputs. The app (not the model) runs it and returns the result. The model then writes its answer from that result. Two practical consequences: the quality of each tool&rsquo;s description decides whether the model picks the right one, and the app is the place to enforce who is allowed to do what.</p>
+      <p style="line-height: 1.8; color: var(--color-text-secondary); margin-top: var(--space-md);">The explainer <a href="../guides/tool-use-explained.html">Tool use explained</a> walks through the loop with an example, the three tool-choice modes, and the safety questions to ask before an assistant can change anything.</p>
+      <p style="font-size:.875rem;line-height:1.7;color:var(--color-text-muted);margin-top:var(--space-md);">Credit: adapted from Anthropic&rsquo;s free <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer">anthropics/courses</a> (tool use course; &copy; Anthropic, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>), rewritten in our own words. <a href="../credits.html">Credits and license notes</a>.</p>
+    </section>
+
     <section style="margin-top: var(--space-2xl);"><div class="card" style="padding: var(--space-xl); background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(16,185,129,0.06) 100%);"><h2 style="font-size: 1.2rem; margin-bottom: var(--space-sm);">Turn this into proof</h2><p style="line-height:1.8; margin-bottom:var(--space-md);">Run one read-only connected task for three weeks. Keep the map, the prompt, and a note of every time it pulled the wrong file. That is a small, honest case study of using AI with real company data.</p><a href="../artifacts.html#portfolio-case-study" class="btn btn-primary">Use the case study template</a>
         <a href="agentic-ai-workflows-for-non-engineers.html" class="btn btn-secondary" style="margin-left: var(--space-sm);">Your first AI agent</a></div></section>
   </div></article></main>

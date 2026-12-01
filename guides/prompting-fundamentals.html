@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Nine prompting habits translated for office work and adapted from Anthropic's free courses: clear instructions, roles, tags, formats, examples, and hallucination guards.">
+  <meta name="keywords" content="prompt engineering for beginners, prompting techniques, Anthropic courses, few-shot prompting, XML tags prompts, reduce AI hallucinations">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aicareertransition.com/guides/prompting-fundamentals.html">
+  <meta property="og:title" content="Prompting Fundamentals for Career Changers: 9 Habits From Anthropic's Free Courses">
+  <meta property="og:description" content="Nine prompting habits translated for office work and adapted from Anthropic's free courses: clear instructions, roles, tags, formats, examples, and hallucination guards.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aicareertransition.com/guides/prompting-fundamentals.html">
+  <meta property="og:image" content="https://aicareertransition.com/images/og-image.png">
+  <title>Prompting Fundamentals for Career Changers: 9 Habits From Anthropic's Free Courses | AI Career Transition</title>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Prompting Fundamentals for Career Changers: 9 Habits From Anthropic's Free Courses","description":"Nine prompting habits translated for office work and adapted from Anthropic's free courses: clear instructions, roles, tags, formats, examples, and hallucination guards.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"AI Career Transition"},"publisher":{"@type":"Organization","name":"AI Career Transition","url":"https://aicareertransition.com"},"image":"https://aicareertransition.com/images/og-image.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://aicareertransition.com/guides/prompting-fundamentals.html"},"citation":{"@type":"CreativeWork","name":"Anthropic courses","url":"https://github.com/anthropics/courses","license":"https://creativecommons.org/licenses/by-nc/4.0/","author":{"@type":"Organization","name":"Anthropic"}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aicareertransition.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://aicareertransition.com/guides/"},{"@type":"ListItem","position":3,"name":"Prompting Fundamentals","item":"https://aicareertransition.com/guides/prompting-fundamentals.html"}]}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css?v=20260928r2">
+  <script>window.addEventListener("load",function(){var e=document.createElement("script");e.src="/js/load-third-party.js";e.async=true;document.head.appendChild(e);});</script>
+  <link rel="alternate" type="application/rss+xml" title="AI Career Transition: This Week in AI" href="/feed.xml">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="/" class="navbar-logo" aria-label="AI Career Transition Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="8" fill="url(#logo-gradient)"/><path d="M18 8L26 24H10L18 8Z" fill="white" fill-opacity="0.9"/><circle cx="18" cy="22" r="3" fill="white"/><defs><linearGradient id="logo-gradient" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg>
+        <span>AI Career Transition</span>
+      </a>
+      <div class="navbar-menu">
+        <a href="../this-week.html" class="navbar-link">This Week</a>
+        <a href="../101.html" class="navbar-link active">Learn</a>
+        <a href="../prompts.html" class="navbar-link">Prompts</a>
+        <a href="../career.html" class="navbar-link">Career</a>
+        <a href="../use-cases.html" class="navbar-link">Use cases</a>
+        <a href="../blog.html" class="navbar-link">Blog</a>
+      </div>
+      <div class="navbar-actions">
+        <a href="/#quiz" class="btn btn-primary">Take the quiz</a>
+      </div>
+      <button class="navbar-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="hero" style="min-height:auto;padding-top:120px;padding-bottom:var(--space-2xl);">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">Adapted from Anthropic&rsquo;s free courses &middot; credited</div>
+          <h1 class="hero-title">Prompting <span class="text-gradient">Fundamentals</span> for career changers</h1>
+          <p class="hero-description">Nine habits that make AI output usable, with a reusable prompt skeleton and five practice drills. Adapted, with credit, from Anthropic&rsquo;s free prompt engineering courses.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container" style="max-width:900px;">
+<div class="guide-callout" role="note" aria-label="Source credit">
+          <p style="margin:0;line-height:1.75;"><strong>Credit.</strong> The ideas on this page are adapted from Anthropic&rsquo;s free course repository, <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer">anthropics/courses</a> (&copy; Anthropic, licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>), specifically the <em>Prompt engineering interactive tutorial</em>, <em>Real world prompting</em>, and <em>Anthropic API fundamentals</em> courses. We rewrote the ideas in our own words with workplace examples. We did not copy lesson text, prompts, code, or images, and Anthropic has not reviewed or endorsed this page. See <a href="../credits.html">all credits and license notes</a>.</p>
+        </div>
+        <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);background:var(--color-bg-secondary);"><h2 style="font-size:1.35rem;margin-bottom:var(--space-md);">Direct answer</h2>
+          <p style="line-height:1.8;color:var(--color-text-secondary);margin:0;">Good prompting is not a bag of magic phrases. It is nine habits: be explicit, give a role and an audience, fence off your pasted data, state the output format, let the model show its work, show examples, give it permission to say &ldquo;I don&rsquo;t know&rdquo;, assemble the pieces in a sensible order, and then test and revise. Anthropic&rsquo;s free courses teach these in order with exercises. This page translates them into office work and tells you which course to open when you want the full practice version.</p></div>
+        <h2 id="golden-rule">The one test behind every technique</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">Anthropic&rsquo;s tutorial states a rule worth memorizing: show your prompt to a colleague and have them follow it cold. If they would be confused, the model will be too. A model starts every chat knowing nothing about your company, your boss, or what &ldquo;done&rdquo; looks like. Everything below is a way of closing that gap on purpose.</p>
+        <h2 id="techniques">Nine techniques, translated for work</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>#</th><th>Technique</th><th>What to do</th><th>Office example</th><th>Course lesson</th></tr></thead>
+            <tbody><tr><td>1</td><td>Know the parts of a prompt</td><td>Put standing rules (voice, limits, what to flag) in custom or project instructions. Put the one-off task in your message.</td><td>Instructions: &ldquo;Plain English. Flag any number you cannot source.&rdquo; Message: &ldquo;Summarize the attached Q3 notes.&rdquo;</td><td>Tutorial ch. 1</td></tr><tr><td>2</td><td>Be clear and direct</td><td>Say exactly what you want, including what to leave out and how long. Ask for a decision if you want one.</td><td>&ldquo;Pick one of these three vendors and give two reasons. No intro, no hedging.&rdquo;</td><td>Tutorial ch. 2</td></tr><tr><td>3</td><td>Give a role and an audience</td><td>Say who the model should act as and who it is writing for. Detail helps more than a one-word title.</td><td>&ldquo;You are a finance partner explaining a variance to a VP who does not read spreadsheets.&rdquo;</td><td>Tutorial ch. 3</td></tr><tr><td>4</td><td>Separate data from instructions</td><td>Wrap pasted material in labeled tags so the model cannot mistake it for your request. Use a fixed template with a slot for the changing part.</td><td>&lt;email&gt;&hellip;&lt;/email&gt; around a forwarded thread you want rewritten.</td><td>Tutorial ch. 4</td></tr><tr><td>5</td><td>Control the output format</td><td>Name the format. Ask for the final answer inside tags if you or a script will pull it out later.</td><td>&ldquo;Put the final summary in &lt;summary&gt; tags and nothing outside them.&rdquo;</td><td>Tutorial ch. 5</td></tr><tr><td>6</td><td>Let it think first</td><td>Reasoning only helps when it is written out. Ask for the working, then the answer. Swap the order of options to test for bias.</td><td>&ldquo;Reason inside &lt;thinking&gt;, then give the verdict inside &lt;answer&gt;.&rdquo;</td><td>Tutorial ch. 6</td></tr><tr><td>7</td><td>Show examples</td><td>Two or three samples of ideal output teach tone and format faster than a paragraph describing them.</td><td>Paste two of your best past status updates and ask for a third in the same shape.</td><td>Tutorial ch. 7</td></tr><tr><td>8</td><td>Reduce made-up answers</td><td>Give an explicit out. For long documents, have it pull quotes first, then answer only from the quotes. Put the question after the document.</td><td>&ldquo;If the contract does not state a renewal date, say &lsquo;not stated&rsquo;. Do not infer one.&rdquo;</td><td>Tutorial ch. 8</td></tr><tr><td>9</td><td>Assemble, then trim</td><td>Start with every element that helps, get it working, then cut what does not matter. Order matters for some parts, not others.</td><td>See the skeleton below.</td><td>Tutorial ch. 9, Real world prompting</td></tr></tbody>
+          </table>
+        </div>
+        <h2 id="details">Details that are easy to miss</h2>
+        <ul style="line-height:1.85;color:var(--color-text-secondary);padding-left:1.25rem;margin-bottom:var(--space-xl);">
+          <li><strong>Tags are a convention, not magic.</strong> The courses recommend XML-style tags because the models were trained to treat them as structure. No tag name is special. Pick clear names like <code>&lt;notes&gt;</code> or <code>&lt;policy&gt;</code>.</li>
+          <li><strong>Your typos get imitated.</strong> The tutorial points out that models pick up on patterns, so sloppy prompts can produce sloppy output. Proofread a prompt you plan to reuse.</li>
+          <li><strong>Role prompting is a lever, not a cure.</strong> It shifts tone and can help on reasoning tasks, but the course itself notes several techniques can fix the same problem. Try more than one.</li>
+          <li><strong>Models can lean toward the second of two options.</strong> When you ask for a verdict between A and B, run it again with the order swapped before trusting it.</li>
+          <li><strong>Few-shot, zero-shot.</strong> &ldquo;Shots&rdquo; just means how many examples are in the prompt. Zero is a plain instruction. Two or three is the usual sweet spot for formatting work.</li>
+          <li><strong>Put long documents first and the question last.</strong> The course recommends this ordering for document-heavy prompts.</li>
+        </ul>
+        <h2 id="skeleton">A reusable prompt skeleton</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">This is our own template, built on the structure the tutorial&rsquo;s final chapter recommends. Fill what you need and delete the rest. Not every prompt needs every block.</p>
+        <div class="code-panel">
+          <div class="code-panel-bar"><span>prompt-skeleton.txt</span><button type="button" class="btn btn-secondary" data-copy-target="prompt-skeleton">Copy</button></div>
+          <pre id="prompt-skeleton">&lt;role&gt;
+You are [job title] helping [audience] with [situation]. Be specific about what you know and what you do not.
+&lt;/role&gt;
+
+&lt;context&gt;
+[Why this task exists, what happens to the output, who reads it.]
+&lt;/context&gt;
+
+&lt;document&gt;
+[Paste the source material here. Nothing else goes inside these tags.]
+&lt;/document&gt;
+
+&lt;task&gt;
+[One clear job. Say what to include and what to leave out.]
+&lt;/task&gt;
+
+&lt;rules&gt;
+- Use only what is inside &lt;document&gt;. If something is missing, write "not stated".
+- Quote the line you relied on for every number.
+- Do not guess dates, names, or amounts.
+&lt;/rules&gt;
+
+&lt;examples&gt;
+[Optional: two samples of the output you want, each with its input.]
+&lt;/examples&gt;
+
+&lt;format&gt;
+First write your reasoning inside &lt;thinking&gt;. Then put the final answer inside &lt;answer&gt;, in [bullets / table / 120 words].
+&lt;/format&gt;</pre>
+        </div>
+        <h2 id="loop">Prompting is a loop, not a draft</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">The <em>Real world prompting</em> course frames prompt work as a lifecycle: write a first draft, test it against varied inputs, diagnose what went wrong, pick a technique that targets that failure, apply it, and repeat. Your first draft is expected to be rewritten. The step most people skip is testing against more than one input.</p>
+        <ol class="sop-list">
+          <li><strong>Draft.</strong> Write the goal, the audience, and the output you want. Use the skeleton above.</li>
+          <li><strong>Test on varied inputs.</strong> Run it on one easy case, one messy case, and one case where the right answer is &ldquo;not enough information&rdquo;.</li>
+          <li><strong>Name the failure.</strong> Wrong format? Invented fact? Missed a rule? Wrong tone? Each has a different fix from the table above.</li>
+          <li><strong>Change one thing.</strong> Add the technique that targets the failure and re-run the same inputs.</li>
+          <li><strong>Keep score.</strong> When the prompt matters, track results in a sheet. See <a href="ai-evals-for-professionals.html">How to test an AI prompt</a>.</li>
+        </ol>
+        <h2 id="drills">Five practice drills</h2>
+        <ol style="line-height:1.85;color:var(--color-text-secondary);padding-left:1.25rem;margin-bottom:var(--space-xl);">
+          <li><strong>Colleague test.</strong> Take a prompt you used this week and hand it to a coworker without context. Rewrite whatever confused them.</li>
+          <li><strong>Fence the data.</strong> Rewrite one prompt that contains a pasted email so the email sits inside tags. Compare the outputs.</li>
+          <li><strong>Give it an out.</strong> Ask a question your document cannot answer. Run it with and without a &ldquo;say not stated&rdquo; rule.</li>
+          <li><strong>Quotes first.</strong> Summarize a long report twice: once directly, once quoting evidence first. Check which one has fewer unsupported claims.</li>
+          <li><strong>Examples beat adjectives.</strong> Replace &ldquo;professional but warm&rdquo; with two real samples of your own writing.</li>
+        </ol>
+        <h2 id="courses">The five courses, in the order Anthropic suggests</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">All five live in one public repository: <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer">github.com/anthropics/courses</a>. They are Jupyter notebooks and spreadsheets, so some are friendlier to non-coders than others.</p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Course</th><th>What it covers</th><th>Best for</th><th>Where we use it</th></tr></thead>
+            <tbody><tr><td><a href="https://github.com/anthropics/courses/tree/master/anthropic_api_fundamentals" target="_blank" rel="noopener noreferrer">Anthropic API fundamentals</a></td><td>API keys, the messages format, model comparison, parameters, streaming, image input</td><td>People who will call a model from code</td><td>Optional. Background for <a href="../201.html">AI 201</a></td></tr><tr><td><a href="https://github.com/anthropics/courses/tree/master/prompt_engineering_interactive_tutorial" target="_blank" rel="noopener noreferrer">Prompt engineering interactive tutorial</a></td><td>Nine chapters with exercises plus an appendix on chaining, tools, and search</td><td>Everyone. Start here.</td><td>This page and <a href="../101.html">AI 101</a></td></tr><tr><td><a href="https://github.com/anthropics/courses/tree/master/real_world_prompting" target="_blank" rel="noopener noreferrer">Real world prompting</a></td><td>Five lessons applying the techniques to medical, call-summary, and support-bot prompts</td><td>After the tutorial</td><td>Loop section above and the <a href="../prompts.html">prompt library</a></td></tr><tr><td><a href="https://github.com/anthropics/courses/tree/master/prompt_evaluations" target="_blank" rel="noopener noreferrer">Prompt evaluations</a></td><td>Nine lessons on human, code, and model graded tests</td><td>Anyone who owns a recurring AI workflow</td><td><a href="ai-evals-for-professionals.html">AI evals for professionals</a></td></tr><tr><td><a href="https://github.com/anthropics/courses/tree/master/tool_use" target="_blank" rel="noopener noreferrer">Tool use</a></td><td>Six lessons on letting a model call functions and use the results</td><td>People building or buying assistants that act</td><td><a href="tool-use-explained.html">Tool use explained</a></td></tr></tbody>
+          </table>
+        </div>
+        <h2 id="limits">Where this stops applying</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">The courses were written for earlier Claude models and favor a small, low-cost model to keep costs down for learners. The principles carry over to ChatGPT, Gemini, Copilot, and newer Claude models, but some API mechanics, such as pre-filling the start of the model&rsquo;s reply, may behave differently or be unsupported today. Check the vendor&rsquo;s current documentation before you build on a specific trick. Reasoning models also do part of &ldquo;think first&rdquo; on their own; see <a href="../blog/reasoning-models-o1-vs-chatgpt.html">chat vs reasoning models</a>.</p>
+        <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);"><h3 style="font-size:1.05rem;">Do I need to know how to code to use these techniques?</h3><p style="line-height:1.75;color:var(--color-text-secondary);">No. Techniques 1 to 9 work in any chat window. The courses themselves use code notebooks, but there is a spreadsheet version of the tutorial linked from the course README.</p><h3 style="font-size:1.05rem;">Do I have to use Claude?</h3><p style="line-height:1.75;color:var(--color-text-secondary);">No. The habits transfer across tools. The tag names and exact wording are yours to choose.</p><h3 style="font-size:1.05rem;">Where are paste-ready prompts that use these techniques?</h3><p style="line-height:1.75;color:var(--color-text-secondary); margin:0;">In the <a href="../prompts.html">prompt library</a>. Several role sections now point back here.</p></div>
+<div class="guide-callout" role="note" aria-label="Source credit">
+          <p style="margin:0;line-height:1.75;"><strong>Credit.</strong> The ideas on this page are adapted from Anthropic&rsquo;s free course repository, <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer">anthropics/courses</a> (&copy; Anthropic, licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>), specifically the <em>Prompt engineering interactive tutorial</em> (chapters 1 to 9), <em>Real world prompting</em> (prompt lifecycle), and <em>Anthropic API fundamentals</em>. We rewrote the ideas in our own words with workplace examples. We did not copy lesson text, prompts, code, or images, and Anthropic has not reviewed or endorsed this page. See <a href="../credits.html">all credits and license notes</a>.</p>
+        </div>
+        <div class="card" style="padding:var(--space-2xl);text-align:center;">
+          <h2 style="font-size:1.35rem;margin-bottom:var(--space-md);">Next: prove the prompt works</h2>
+          <p style="line-height:1.8;color:var(--color-text-secondary);margin-bottom:var(--space-lg);">A prompt you have not tested on varied inputs is still a draft.</p>
+          <a href="ai-evals-for-professionals.html" class="btn btn-primary">Test your prompt</a>
+          <a href="../prompts.html" class="btn btn-secondary" style="margin-left:var(--space-sm);">Open prompt library</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-brand-logo"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="url(#fgp)"/><path d="M18 8L26 24H10L18 8Z" fill="white" fill-opacity="0.9"/><circle cx="18" cy="22" r="3" fill="white"/><defs><linearGradient id="fgp" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg><span>AI Career Transition</span></div><p>Practical AI skills for people who already have a job.</p></div>
+        <div class="footer-column"><h4>Learn</h4><div class="footer-links"><a href="../101.html">AI 101</a><a href="../201.html">AI 201</a><a href="../prompts.html">Prompt Library</a><a href="../career.html">Career</a>
+        <a href="../use-cases.html">Use cases</a><a href="../blog.html">Blog</a></div></div>
+        <div class="footer-column"><h4>Resources</h4><div class="footer-links"><a href="../guides/">Guides</a><a href="../guides/prompting-fundamentals.html">Prompting fundamentals</a><a href="../artifacts.html">Career Artifacts</a><a href="../credits.html">Credits</a><a href="../editorial-policy.html">Editorial Policy</a></div></div>
+        <div class="footer-column"><h4>Connect</h4><div class="footer-links"><a href="../feedback.html">Feedback</a><a href="../feedback.html#contact">Contact</a></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 AI Career Transition. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../credits.html">Credits</a></p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=20260928r2" defer></script>
+</body>
+</html>
