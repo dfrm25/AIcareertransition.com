@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="How AI assistants call tools, explained for non-engineers: the four-step loop, tool descriptions, tool choice modes, forced structure, and safety questions. Adapted from Anthropic's free tool use course.">
+  <meta name="keywords" content="tool use explained, function calling for beginners, how AI agents use tools, MCP connectors, Anthropic tool use course">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aicareertransition.com/guides/tool-use-explained.html">
+  <meta property="og:title" content="Tool Use Explained for Non-Engineers (Adapted From Anthropic's Course)">
+  <meta property="og:description" content="How AI assistants call tools, explained for non-engineers: the four-step loop, tool descriptions, tool choice modes, forced structure, and safety questions. Adapted from Anthropic's free tool use course.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aicareertransition.com/guides/tool-use-explained.html">
+  <meta property="og:image" content="https://aicareertransition.com/images/og-image.png">
+  <title>Tool Use Explained for Non-Engineers (Adapted From Anthropic's Course) | AI Career Transition</title>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"Tool Use Explained for Non-Engineers (Adapted From Anthropic's Course)","description":"How AI assistants call tools, explained for non-engineers: the four-step loop, tool descriptions, tool choice modes, forced structure, and safety questions. Adapted from Anthropic's free tool use course.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"AI Career Transition"},"publisher":{"@type":"Organization","name":"AI Career Transition","url":"https://aicareertransition.com"},"image":"https://aicareertransition.com/images/og-image.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://aicareertransition.com/guides/tool-use-explained.html"},"citation":{"@type":"CreativeWork","name":"Anthropic courses","url":"https://github.com/anthropics/courses","license":"https://creativecommons.org/licenses/by-nc/4.0/","author":{"@type":"Organization","name":"Anthropic"}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aicareertransition.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://aicareertransition.com/guides/"},{"@type":"ListItem","position":3,"name":"Tool Use Explained","item":"https://aicareertransition.com/guides/tool-use-explained.html"}]}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css?v=20260928r2">
+  <script>window.addEventListener("load",function(){var e=document.createElement("script");e.src="/js/load-third-party.js";e.async=true;document.head.appendChild(e);});</script>
+  <link rel="alternate" type="application/rss+xml" title="AI Career Transition: This Week in AI" href="/feed.xml">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="/" class="navbar-logo" aria-label="AI Career Transition Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="8" fill="url(#logo-gradient)"/><path d="M18 8L26 24H10L18 8Z" fill="white" fill-opacity="0.9"/><circle cx="18" cy="22" r="3" fill="white"/><defs><linearGradient id="logo-gradient" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg>
+        <span>AI Career Transition</span>
+      </a>
+      <div class="navbar-menu">
+        <a href="../this-week.html" class="navbar-link">This Week</a>
+        <a href="../101.html" class="navbar-link active">Learn</a>
+        <a href="../prompts.html" class="navbar-link">Prompts</a>
+        <a href="../career.html" class="navbar-link">Career</a>
+        <a href="../use-cases.html" class="navbar-link">Use cases</a>
+        <a href="../blog.html" class="navbar-link">Blog</a>
+      </div>
+      <div class="navbar-actions">
+        <a href="/#quiz" class="btn btn-primary">Take the quiz</a>
+      </div>
+      <button class="navbar-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="hero" style="min-height:auto;padding-top:120px;padding-bottom:var(--space-2xl);">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">Adapted from Anthropic&rsquo;s free courses &middot; credited</div>
+          <h1 class="hero-title">Tool use explained: how AI <span class="text-gradient">calls your apps</span></h1>
+          <p class="hero-description">The four-step loop behind connectors, agents, and MCP, with the safety questions to ask before an assistant can change anything. Adapted, with credit, from Anthropic&rsquo;s free tool use course.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container" style="max-width:900px;">
+<div class="guide-callout" role="note" aria-label="Source credit">
+          <p style="margin:0;line-height:1.75;"><strong>Credit.</strong> The ideas on this page are adapted from Anthropic&rsquo;s free course repository, <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer">anthropics/courses</a> (&copy; Anthropic, licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>), specifically the <em>Tool use</em> course (lessons 1 to 6) and the tool-use appendix of the prompt engineering tutorial. We rewrote the ideas in our own words with workplace examples. We did not copy lesson text, prompts, code, or images, and Anthropic has not reviewed or endorsed this page. See <a href="../credits.html">all credits and license notes</a>.</p>
+        </div>
+        <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);background:var(--color-bg-secondary);"><h2 style="font-size:1.35rem;margin-bottom:var(--space-md);">Direct answer</h2>
+          <p style="line-height:1.8;color:var(--color-text-secondary);margin:0;">Tool use (also called function calling) is how an AI assistant gets things done outside the chat box. The model never runs anything itself. It writes a structured request that says &ldquo;call this tool with these inputs&rdquo;, your software runs the tool, and the result goes back to the model to turn into an answer. Connectors, agents, and MCP servers are all variations on this loop, which is why it is worth understanding before you give an assistant access to work data.</p></div>
+        <h2 id="loop">The loop in four steps</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">Example: you ask an assistant, &ldquo;Am I free Thursday afternoon?&rdquo; and it has a calendar tool.</p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Step</th><th>Who acts</th><th>What happens</th></tr></thead>
+            <tbody><tr><td>1. Offer tools and ask</td><td>You / the app</td><td>The app sends your question plus a list of available tools. Each has a name, a description, and the inputs it accepts.</td></tr><tr><td>2. Model requests a tool</td><td>The model</td><td>It decides the question needs live data and replies with a structured request: <code>get_calendar_events</code> for Thursday.</td></tr><tr><td>3. App runs it and reports back</td><td>The app</td><td>The app, not the model, runs the calendar lookup and sends the result back as a message.</td></tr><tr><td>4. Model answers</td><td>The model</td><td>It reads the result and replies: &ldquo;You have a 2 pm meeting; 3 pm onward is free.&rdquo;</td></tr></tbody>
+          </table>
+        </div>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">The course stresses a point that surprises people: the model has no built-in tools on the server side. Every tool is something the developer defined, described, and chose to execute. That is also where your control is.</p>
+        <h2 id="anatomy">What a tool is made of</h2>
+        <ul style="line-height:1.85;color:var(--color-text-secondary);padding-left:1.25rem;margin-bottom:var(--space-xl);">
+          <li><strong>Name.</strong> A short, specific label such as <code>search_orders</code>.</li>
+          <li><strong>Description.</strong> Plain-language guidance on what it does and when to use it. The model chooses tools mostly from this text, so vague descriptions cause wrong calls.</li>
+          <li><strong>Input schema.</strong> The fields it needs, their types, and which are required. This is the same schema idea as in our <a href="product-manager-ai-transition.html">PRD review SOP</a>.</li>
+        </ul>
+        <h2 id="fit">When tools are the right answer</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Job</th><th>Tool-shaped example</th><th>Not a tool problem</th></tr></thead>
+            <tbody><tr><td>Retrieve</td><td>Look up an order, a ticket, a calendar, a policy page</td><td>Rewording a paragraph you already have</td></tr><tr><td>Calculate</td><td>Run a loan or tax calculation exactly instead of estimating</td><td>Brainstorming slogans</td></tr><tr><td>Transform data</td><td>Convert a CSV to a clean table, parse dates</td><td>Explaining a concept</td></tr><tr><td>Act</td><td>Send an email, file a ticket, cancel an order</td><td>Anything you cannot undo and have not reviewed</td></tr></tbody>
+          </table>
+        </div>
+        <h2 id="choice">Three dials: letting the model choose, or not</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">The tool use course covers a setting called tool choice. In plain terms there are three modes:</p>
+        <ul style="line-height:1.85;color:var(--color-text-secondary);padding-left:1.25rem;margin-bottom:var(--space-xl);">
+          <li><strong>Auto.</strong> The model decides whether any tool is needed. A casual question gets a direct answer; a lookup gets a tool request. This is the default.</li>
+          <li><strong>Any.</strong> The model must use one of the tools but picks which. Useful when every request in your app should end in an action.</li>
+          <li><strong>A specific tool.</strong> You force one tool every time. Useful when the output must always be shaped the same way.</li>
+        </ul>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">A neat consequence covered in the course: you can force a tool whose &ldquo;inputs&rdquo; are really the fields you want back, such as vendor, amount, and due date. The model fills the form in, and you get predictable structured data instead of a paragraph to parse.</p>
+        <h2 id="career">Where this meets your career</h2>
+        <ul style="line-height:1.85;color:var(--color-text-secondary);padding-left:1.25rem;margin-bottom:var(--space-xl);">
+          <li><strong>Connectors and MCP.</strong> They standardize how assistants discover and call tools in your work apps. Read <a href="../blog/mcp-and-connected-ai-tools-career-guide.html">Connectors and MCP</a> for the access levels and questions to ask first.</li>
+          <li><strong>Agents.</strong> An agent is mostly this loop repeated until a goal is met. See <a href="../blog/agentic-ai-workflows-for-non-engineers.html">Your first AI agent</a>.</li>
+          <li><strong>Interviews.</strong> Be ready to explain who runs the tool, what it can read or change, and where a human approves. That answer shows judgment.</li>
+        </ul>
+        <h2 id="safety">Safety lesson built into the course</h2>
+        <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);"><p style="line-height:1.75;color:var(--color-text-secondary);margin:0;">The final tool use lesson builds a support chatbot that can look up and cancel orders, then warns that its simple design lets anyone cancel an order if they know the customer&rsquo;s email. It is a teaching sample, not production code. The takeaway for non-engineers: before any assistant can <em>act</em>, ask what proves who the user is, what the tool is allowed to touch, and what gets logged. Start read-only.</p></div>
+        <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);"><h3 style="font-size:1.05rem;">Does the model run my code?</h3><p style="line-height:1.75;color:var(--color-text-secondary);">No. It only asks. The application decides whether to run the tool and what to return.</p><h3 style="font-size:1.05rem;">Can the model call a tool that does not exist?</h3><p style="line-height:1.75;color:var(--color-text-secondary);">It can only request tools it was told about, but it can still pick the wrong one or pass bad inputs, so the app should validate everything it receives.</p><h3 style="font-size:1.05rem;">Is this the same as MCP?</h3><p style="line-height:1.75;color:var(--color-text-secondary); margin:0;">MCP is an open standard for connecting assistants to tools and data sources. The calling loop above is the underlying idea.</p></div>
+<div class="guide-callout" role="note" aria-label="Source credit">
+          <p style="margin:0;line-height:1.75;"><strong>Credit.</strong> The ideas on this page are adapted from Anthropic&rsquo;s free course repository, <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer">anthropics/courses</a> (&copy; Anthropic, licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>), specifically the <em>Tool use</em> course. We rewrote the ideas in our own words with workplace examples. We did not copy lesson text, prompts, code, or images, and Anthropic has not reviewed or endorsed this page. See <a href="../credits.html">all credits and license notes</a>.</p>
+        </div>
+        <div class="card" style="padding:var(--space-2xl);text-align:center;">
+          <h2 style="font-size:1.35rem;margin-bottom:var(--space-md);">Run one read-only task first</h2>
+          <p style="line-height:1.8;color:var(--color-text-secondary);margin-bottom:var(--space-lg);">Then test it with an eval sheet before you trust it with anything that changes data.</p>
+          <a href="ai-evals-for-professionals.html" class="btn btn-primary">Build an eval sheet</a>
+          <a href="../201.html" class="btn btn-secondary" style="margin-left:var(--space-sm);">AI 201</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-brand-logo"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="url(#fgp)"/><path d="M18 8L26 24H10L18 8Z" fill="white" fill-opacity="0.9"/><circle cx="18" cy="22" r="3" fill="white"/><defs><linearGradient id="fgp" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg><span>AI Career Transition</span></div><p>Practical AI skills for people who already have a job.</p></div>
+        <div class="footer-column"><h4>Learn</h4><div class="footer-links"><a href="../101.html">AI 101</a><a href="../201.html">AI 201</a><a href="../prompts.html">Prompt Library</a><a href="../career.html">Career</a>
+        <a href="../use-cases.html">Use cases</a><a href="../blog.html">Blog</a></div></div>
+        <div class="footer-column"><h4>Resources</h4><div class="footer-links"><a href="../guides/">Guides</a><a href="../guides/prompting-fundamentals.html">Prompting fundamentals</a><a href="../artifacts.html">Career Artifacts</a><a href="../credits.html">Credits</a><a href="../editorial-policy.html">Editorial Policy</a></div></div>
+        <div class="footer-column"><h4>Connect</h4><div class="footer-links"><a href="../feedback.html">Feedback</a><a href="../feedback.html#contact">Contact</a></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 AI Career Transition. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../credits.html">Credits</a></p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=20260928r2" defer></script>
+</body>
+</html>

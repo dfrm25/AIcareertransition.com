@@ -140,6 +140,18 @@
       <p style="line-height: 1.8; color: var(--color-text-secondary);">After a month, this log is the strongest proof you have. It shows you use AI, and it shows you can be trusted with it. The “what was wrong” column is the part managers remember. It also tells you what to add to your prompt so the same mistake does not come back.</p>
     </section>
 
+    <section style="margin-bottom: var(--space-2xl);">
+      <h2 style="font-size: 1.35rem; margin-bottom: var(--space-md);">When one review is not enough: borrow the engineer&rsquo;s test set</h2>
+      <p style="line-height: 1.8; color: var(--color-text-secondary);">If you run the same AI task every week, a one-time review is weak evidence. Engineers keep a small saved set of test inputs with known good answers and re-run it whenever the prompt or model changes. The score tells them whether a change helped overall, not just on the example they happened to look at.</p>
+      <ul style="list-style: disc; padding-left: 1.25rem; line-height: 1.85; color: var(--color-text-secondary); margin-top: var(--space-md);">
+        <li><strong>Four parts:</strong> an input, a golden answer, the model&rsquo;s output, and a score.</li>
+        <li><strong>Three graders:</strong> a person for judgment calls, a formula for dates and numbers, a rubric-driven second prompt for open-ended text (spot-check that one).</li>
+        <li><strong>Include traps:</strong> tricky inputs and rows where the correct answer is &ldquo;not stated&rdquo;.</li>
+      </ul>
+      <p style="line-height: 1.8; color: var(--color-text-secondary); margin-top: var(--space-md);">Build one in a spreadsheet with our guide, <a href="../guides/ai-evals-for-professionals.html">How to test an AI prompt</a>.</p>
+      <p style="font-size:.875rem;line-height:1.7;color:var(--color-text-muted);margin-top:var(--space-md);">Credit: adapted from Anthropic&rsquo;s free <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer">anthropics/courses</a> (prompt evaluations course; &copy; Anthropic, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>), rewritten in our own words. <a href="../credits.html">Credits and license notes</a>.</p>
+    </section>
+
     <section style="margin-top: var(--space-2xl);"><div class="card" style="padding: var(--space-xl); background: linear-gradient(135deg, rgba(37,99,235,0.06) 0%, rgba(16,185,129,0.06) 100%);"><h2 style="font-size: 1.2rem; margin-bottom: var(--space-sm);">Turn this into proof</h2><p style="line-height:1.8; margin-bottom:var(--space-md);">Pick one task you do every week. Run it with AI, use the five-minute review, and log it. Three weeks of rows is a case study you can walk a manager through.</p><a href="../artifacts.html#portfolio-case-study" class="btn btn-primary">Use the case study template</a>
         <a href="../prompts.html" class="btn btn-secondary" style="margin-left: var(--space-sm);">Open prompt library</a></div></section>
   </div></article></main>

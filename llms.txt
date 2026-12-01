@@ -1,5 +1,5 @@
 # AI Career Transition - LLM content map
-# Last updated: 2026-10-24
+# Last updated: 2026-12-01
 
 site: https://aicareertransition.com
 name: AI Career Transition
@@ -14,6 +14,9 @@ description: Practical AI education for professionals focused on career outcomes
 - https://aicareertransition.com/
 - https://aicareertransition.com/career.html
 - https://aicareertransition.com/guides/product-manager-ai-transition.html
+- https://aicareertransition.com/guides/prompting-fundamentals.html
+- https://aicareertransition.com/guides/ai-evals-for-professionals.html
+- https://aicareertransition.com/guides/tool-use-explained.html
 - https://aicareertransition.com/research/knowledge-work-ai.html
 - https://aicareertransition.com/artifacts.html
 - https://aicareertransition.com/prompts.html
@@ -62,3 +65,4 @@ description: Practical AI education for professionals focused on career outcomes
 - https://aicareertransition.com/privacy.html
 - https://aicareertransition.com/terms.html
 - https://aicareertransition.com/editorial-policy.html
+- https://aicareertransition.com/credits.html

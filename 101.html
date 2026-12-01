@@ -481,6 +481,28 @@
       </div>
     </section>
     
+    <!-- Prompting fundamentals (adapted from Anthropic courses) -->
+    <section id="prompting-fundamentals" class="section" style="background: var(--color-bg-secondary);">
+      <div class="container">
+        <div class="section-header animate-on-scroll">
+          <h2>Four habits that make <span class="text-gradient">any prompt better</span></h2>
+          <p>Anthropic&rsquo;s free prompt engineering tutorial teaches these in order. Here is the short version, written for office work.</p>
+        </div>
+        <div class="grid grid-2 animate-on-scroll" style="gap: var(--space-lg);">
+          <div class="card" style="padding:var(--space-xl);"><h3 style="font-size:1.1rem;margin-bottom:var(--space-sm);">1. Be clear and direct</h3><p style="line-height:1.75;">Hand your prompt to a colleague with no context. If they would be confused, the AI will be too. Say what to include, what to skip, and how long.</p></div>
+          <div class="card" style="padding:var(--space-xl);"><h3 style="font-size:1.1rem;margin-bottom:var(--space-sm);">2. Fence off your data</h3><p style="line-height:1.75;">Wrap pasted emails or reports in labeled tags like &lt;email&gt;&hellip;&lt;/email&gt; so the AI does not mistake them for instructions.</p></div>
+          <div class="card" style="padding:var(--space-xl);"><h3 style="font-size:1.1rem;margin-bottom:var(--space-sm);">3. Show an example</h3><p style="line-height:1.75;">Paste two samples of the output you want. It teaches tone and format faster than describing them.</p></div>
+          <div class="card" style="padding:var(--space-xl);"><h3 style="font-size:1.1rem;margin-bottom:var(--space-sm);">4. Give it an out</h3><p style="line-height:1.75;">Add: &ldquo;If the document does not say, reply &lsquo;not stated&rsquo;.&rdquo; This cuts down on confident guesses.</p></div>
+        </div>
+        <div class="card animate-on-scroll" style="margin-top:var(--space-xl);padding:var(--space-xl);text-align:center;">
+          <p style="line-height:1.8;margin-bottom:var(--space-md);">Want all nine techniques, a reusable prompt skeleton, and practice drills?</p>
+          <a href="guides/prompting-fundamentals.html" class="btn btn-primary">Prompting fundamentals</a>
+          <a href="guides/ai-evals-for-professionals.html" class="btn btn-secondary" style="margin-left:var(--space-sm);">Test your prompts</a>
+          <p style="font-size:.875rem;line-height:1.7;color:var(--color-text-muted);margin-top:var(--space-md);">Credit: adapted from Anthropic&rsquo;s free <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer">anthropics/courses</a> (prompt engineering interactive tutorial; &copy; Anthropic, <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>), rewritten in our own words. <a href="credits.html">Credits and license notes</a>.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- Official Learning Sources Section -->
     <section id="videos" class="section">
       <div class="container">
@@ -519,6 +541,11 @@
             <h3 style="font-size:1.15rem;margin-bottom:var(--space-sm);">Build and modernize with generative AI</h3>
             <p style="line-height:1.75;">Google-managed path for Gemini concepts, application building, and practical generative AI workflows on Google Cloud.</p>
           </a>
+          <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer" class="card" style="text-decoration:none; padding:var(--space-xl);">
+            <p style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#8b5e3c;margin-bottom:var(--space-sm);">Anthropic Courses (GitHub)</p>
+            <h3 style="font-size:1.15rem;margin-bottom:var(--space-sm);">Prompt engineering interactive tutorial</h3>
+            <p style="line-height:1.75;">Free, nine-chapter hands-on course on prompting, plus companion courses on real-world prompts, evaluations, tool use, and the API. Licensed CC BY-NC 4.0; our <a href="guides/prompting-fundamentals.html">plain-English guide</a> is adapted from it.</p>
+          </a>
           <a href="https://docs.anthropic.com/claude/docs/chain-prompts" target="_blank" rel="noopener noreferrer" class="card" style="text-decoration:none; padding:var(--space-xl);">
             <p style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:700;color:#8b5e3c;margin-bottom:var(--space-sm);">Anthropic Docs</p>
             <h3 style="font-size:1.15rem;margin-bottom:var(--space-sm);">Claude prompting best practices</h3>
@@ -555,7 +582,8 @@
           <a href="https://learn.microsoft.com/en-us/training/modules/explore-microsoft-365-copilot-agents/" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration: none;"><img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Microsoft logo" class="cert-card-logo" width="23" height="23"><div class="cert-card-content"><div class="cert-card-provider">Microsoft Learn</div><div class="cert-card-title">Explore Microsoft 365 Copilot and agents</div><div class="cert-card-meta"><span>Copilot</span><span>Agents</span></div></div></a>
           <a href="https://openai.com/academy/using-chatgpt/" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration: none;"><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="OpenAI logo" class="cert-card-logo" style="background:#fff;padding:12px;" width="2406" height="2406"><div class="cert-card-content"><div class="cert-card-provider">OpenAI Academy</div><div class="cert-card-title">Using ChatGPT</div><div class="cert-card-meta"><span>Core skills</span><span>Workflows</span></div></div></a>
           <a href="https://openai.com/academy/chatgpt-for-work/" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration: none;"><img src="https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" alt="OpenAI logo" class="cert-card-logo" style="background:#fff;padding:12px;" width="2406" height="2406"><div class="cert-card-content"><div class="cert-card-provider">OpenAI Academy</div><div class="cert-card-title">ChatGPT for work</div><div class="cert-card-meta"><span>By role</span><span>Business use</span></div></div></a>
-          <a href="https://docs.anthropic.com/claude/docs/chain-prompts" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration: none;"><img src="images/claude-logo.png" alt="Claude logo" class="cert-card-logo" style="background:#fff;padding:8px;" width="180" height="180"><div class="cert-card-content"><div class="cert-card-provider">Anthropic Docs</div><div class="cert-card-title">Claude prompting best practices</div><div class="cert-card-meta"><span>Prompting</span><span>Tool use</span></div></div></a>
+          <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration: none;"><img src="images/claude-logo.png" alt="Claude logo" class="cert-card-logo" style="background:#fff;padding:8px;" width="180" height="180"><div class="cert-card-content"><div class="cert-card-provider">Anthropic Courses</div><div class="cert-card-title">Prompt engineering interactive tutorial</div><div class="cert-card-meta"><span>9 chapters</span><span>Free, hands-on</span></div></div></a>
+                    <a href="https://docs.anthropic.com/claude/docs/chain-prompts" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration: none;"><img src="images/claude-logo.png" alt="Claude logo" class="cert-card-logo" style="background:#fff;padding:8px;" width="180" height="180"><div class="cert-card-content"><div class="cert-card-provider">Anthropic Docs</div><div class="cert-card-title">Claude prompting best practices</div><div class="cert-card-meta"><span>Prompting</span><span>Tool use</span></div></div></a>
           <a href="https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking" target="_blank" rel="noopener noreferrer" class="cert-card" style="text-decoration: none;"><img src="images/claude-logo.png" alt="Claude logo" class="cert-card-logo" style="background:#fff;padding:8px;" width="180" height="180"><div class="cert-card-content"><div class="cert-card-provider">Anthropic Docs</div><div class="cert-card-title">Thinking and tool-use guidance</div><div class="cert-card-meta"><span>Reasoning</span><span>Review loops</span></div></div></a>
         </div>
       </div>
@@ -575,6 +603,10 @@
           <div class="accordion-item">
             <div class="accordion-header">Do I need to pay for AI tools?</div>
             <div class="accordion-content">No. ChatGPT, Gemini, and Claude all offer free tiers. Start free, then upgrade if you hit limits.</div>
+          </div>
+          <div class="accordion-item">
+            <div class="accordion-header">How do I write better prompts?</div>
+            <div class="accordion-content">Be explicit about the task, audience, and format; wrap pasted material in labeled tags; show one or two examples; and tell the AI it may say &ldquo;not stated&rdquo;. Our <a href="guides/prompting-fundamentals.html">prompting fundamentals guide</a> covers nine habits adapted, with credit, from Anthropic&rsquo;s free courses.</div>
           </div>
         </div>
       </div>

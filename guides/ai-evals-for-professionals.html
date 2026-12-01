@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="How to test an AI prompt like a pro without code: the four parts of an eval, three grading methods, and a spreadsheet loop. Adapted from Anthropic's free prompt evaluations course.">
+  <meta name="keywords" content="AI evals for non-engineers, prompt evaluation, test AI prompts, LLM evaluation spreadsheet, golden answers, model graded evals">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aicareertransition.com/guides/ai-evals-for-professionals.html">
+  <meta property="og:title" content="How to Test an AI Prompt: Evals for Non-Engineers (Adapted From Anthropic's Course)">
+  <meta property="og:description" content="How to test an AI prompt like a pro without code: the four parts of an eval, three grading methods, and a spreadsheet loop. Adapted from Anthropic's free prompt evaluations course.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aicareertransition.com/guides/ai-evals-for-professionals.html">
+  <meta property="og:image" content="https://aicareertransition.com/images/og-image.png">
+  <title>How to Test an AI Prompt: Evals for Non-Engineers (Adapted From Anthropic's Course) | AI Career Transition</title>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Article","headline":"How to Test an AI Prompt: Evals for Non-Engineers (Adapted From Anthropic's Course)","description":"How to test an AI prompt like a pro without code: the four parts of an eval, three grading methods, and a spreadsheet loop. Adapted from Anthropic's free prompt evaluations course.","datePublished":"2026-12-01","dateModified":"2026-12-01","author":{"@type":"Organization","name":"AI Career Transition"},"publisher":{"@type":"Organization","name":"AI Career Transition","url":"https://aicareertransition.com"},"image":"https://aicareertransition.com/images/og-image.png","mainEntityOfPage":{"@type":"WebPage","@id":"https://aicareertransition.com/guides/ai-evals-for-professionals.html"},"citation":{"@type":"CreativeWork","name":"Anthropic courses","url":"https://github.com/anthropics/courses","license":"https://creativecommons.org/licenses/by-nc/4.0/","author":{"@type":"Organization","name":"Anthropic"}}}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://aicareertransition.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://aicareertransition.com/guides/"},{"@type":"ListItem","position":3,"name":"AI Evals for Professionals","item":"https://aicareertransition.com/guides/ai-evals-for-professionals.html"}]}
+  </script>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css?v=20260928r2">
+  <script>window.addEventListener("load",function(){var e=document.createElement("script");e.src="/js/load-third-party.js";e.async=true;document.head.appendChild(e);});</script>
+  <link rel="alternate" type="application/rss+xml" title="AI Career Transition: This Week in AI" href="/feed.xml">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="/" class="navbar-logo" aria-label="AI Career Transition Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="8" fill="url(#logo-gradient)"/><path d="M18 8L26 24H10L18 8Z" fill="white" fill-opacity="0.9"/><circle cx="18" cy="22" r="3" fill="white"/><defs><linearGradient id="logo-gradient" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg>
+        <span>AI Career Transition</span>
+      </a>
+      <div class="navbar-menu">
+        <a href="../this-week.html" class="navbar-link">This Week</a>
+        <a href="../101.html" class="navbar-link active">Learn</a>
+        <a href="../prompts.html" class="navbar-link">Prompts</a>
+        <a href="../career.html" class="navbar-link">Career</a>
+        <a href="../use-cases.html" class="navbar-link">Use cases</a>
+        <a href="../blog.html" class="navbar-link">Blog</a>
+      </div>
+      <div class="navbar-actions">
+        <a href="/#quiz" class="btn btn-primary">Take the quiz</a>
+      </div>
+      <button class="navbar-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="hero" style="min-height:auto;padding-top:120px;padding-bottom:var(--space-2xl);">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-badge">Adapted from Anthropic&rsquo;s free courses &middot; credited</div>
+          <h1 class="hero-title">How to test an AI prompt: <span class="text-gradient">evals</span> for professionals</h1>
+          <p class="hero-description">A spreadsheet-sized version of the eval workflow: test inputs, golden answers, three ways to grade, and a before/after score you can show a manager. Adapted, with credit, from Anthropic&rsquo;s free prompt evaluations course.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;">
+      <div class="container" style="max-width:900px;">
+<div class="guide-callout" role="note" aria-label="Source credit">
+          <p style="margin:0;line-height:1.75;"><strong>Credit.</strong> The ideas on this page are adapted from Anthropic&rsquo;s free course repository, <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer">anthropics/courses</a> (&copy; Anthropic, licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>), specifically the <em>Prompt evaluations</em> course (lessons 1 to 9). We rewrote the ideas in our own words with workplace examples. We did not copy lesson text, prompts, code, or images, and Anthropic has not reviewed or endorsed this page. See <a href="../credits.html">all credits and license notes</a>.</p>
+        </div>
+        <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);background:var(--color-bg-secondary);"><h2 style="font-size:1.35rem;margin-bottom:var(--space-md);">Direct answer</h2>
+          <p style="line-height:1.8;color:var(--color-text-secondary);margin:0;">An eval is a saved set of test questions with known good answers that you run every time you change a prompt or switch models. It turns &ldquo;this feels better&rdquo; into &ldquo;this passed 18 of 20 instead of 12 of 20&rdquo;. You do not need code to start. A spreadsheet works. Anthropic&rsquo;s prompt evaluations course teaches the full engineering version; this page gives you the part a working professional can run this week.</p></div>
+        <h2 id="why">Why your own tests beat leaderboard scores</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">Public benchmarks are like standardized exams. They tell you a model is broadly capable, not whether it will extract renewal dates from your vendor emails or write a variance note in your team&rsquo;s style. The course&rsquo;s argument is that the blocker for putting AI into real work is usually that nobody can measure performance on the specific task. Evals fix that.</p>
+        <ul style="line-height:1.85;color:var(--color-text-secondary);padding-left:1.25rem;margin-bottom:var(--space-xl);">
+          <li><strong>Improve a prompt.</strong> Is version 2 actually better than version 1 on your task?</li>
+          <li><strong>Catch regressions.</strong> Did a tweak fix one case and break three others?</li>
+          <li><strong>Compare models.</strong> Can a newer or cheaper model hold your score?</li>
+          <li><strong>Save money.</strong> If a smaller model passes the same test set, you can switch with evidence.</li>
+        </ul>
+        <h2 id="parts">The four parts of an eval</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Part</th><th>What it is</th><th>Example: pulling a renewal date from a vendor email</th></tr></thead>
+            <tbody><tr><td>Input</td><td>A realistic request the prompt will face</td><td>A forwarded email thread mentioning &ldquo;auto-renews on the first of March&rdquo;</td></tr><tr><td>Golden answer</td><td>The correct or ideal output, ideally agreed by someone who knows the domain</td><td>March 1</td></tr><tr><td>Model output</td><td>What the prompt actually produced this run</td><td>&ldquo;The renewal appears to be sometime in spring.&rdquo;</td></tr><tr><td>Score</td><td>Pass or fail, or a number, against the golden answer</td><td>Fail: no date given</td></tr></tbody>
+          </table>
+        </div>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">The course recommends on the order of a hundred input and golden-answer pairs for a production system, while using far fewer in its lessons to keep costs low. For a personal or team workflow, our suggestion is to start with 15 to 25 and grow the sheet each time something goes wrong in real life.</p>
+        <h2 id="tricky">Build the set so it can fail</h2>
+        <ul style="line-height:1.85;color:var(--color-text-secondary);padding-left:1.25rem;margin-bottom:var(--space-xl);">
+          <li><strong>Include tricky inputs on purpose.</strong> The course&rsquo;s own sample set hides deliberately confusing cases, and those are the rows that expose a weak prompt.</li>
+          <li><strong>Include &ldquo;no answer&rdquo; rows.</strong> The right output for an email with no date is &ldquo;not stated&rdquo;, not a guess.</li>
+          <li><strong>Use real material.</strong> Redact names and amounts, then keep the messy formatting.</li>
+          <li><strong>Get the golden answers from a person.</strong> Someone who does the job should write them, not the model.</li>
+        </ul>
+        <h2 id="grading">Three ways to grade</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Method</th><th>How it works</th><th>Strength</th><th>Weakness</th><th>Good fit</th></tr></thead>
+            <tbody><tr><td>Human</td><td>A person reads each output and scores it</td><td>Best for tone, judgment, and expert accuracy</td><td>Slow, costs time, graders disagree</td><td>Customer replies, policy summaries, anything a manager signs</td></tr><tr><td>Code</td><td>A formula or script checks the output against the golden answer</td><td>Fast, cheap, repeatable</td><td>Only works when the answer can be matched or computed</td><td>Dates, categories, numbers, yes/no, JSON fields</td></tr><tr><td>Model</td><td>A second prompt grades the first against a written rubric</td><td>Scales to open-ended text</td><td>Only as good as the rubric, so spot-check it by hand</td><td>Did the reply stay on policy? Did it avoid making promises?</td></tr></tbody>
+          </table>
+        </div>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">The course&rsquo;s rule of thumb: prefer code grading whenever the task allows it because it is the simplest and cheapest, and reach for model grading when the output cannot be reduced to a match. In a spreadsheet, a code grade is often just an exact-match or contains formula.</p>
+        <h2 id="loop">The loop, with illustrative numbers</h2>
+        <ol class="sop-list">
+          <li><strong>Write the test set.</strong> Twenty rows: input and golden answer.</li>
+          <li><strong>Draft the prompt and run all twenty.</strong> Paste each input in and record the output next to its golden answer.</li>
+          <li><strong>Score a baseline.</strong> Suppose 11 of 20 pass: 55%. That number is your starting line.</li>
+          <li><strong>Read the failures, not just the score.</strong> Say 5 fail on format (extra words around the date) and 4 fail on accuracy (a guessed date).</li>
+          <li><strong>Fix one failure type.</strong> Add &ldquo;respond with only the date or &lsquo;not stated&rsquo;&rdquo;. Re-run all twenty. Suppose you reach 16 of 20: 80%.</li>
+          <li><strong>Repeat, then freeze.</strong> When the score stops moving, save the prompt, the sheet, and the date. Re-run after any model or prompt change.</li>
+        </ol>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">These numbers are illustrative, not measured results. The pattern is the lesson: format problems and accuracy problems need different fixes, and a score lets you see which fix worked.</p>
+        <h2 id="sheet">A spreadsheet layout you can copy</h2>
+        <div class="code-panel">
+          <div class="code-panel-bar"><span>eval-sheet-columns.txt</span><button type="button" class="btn btn-secondary" data-copy-target="eval-sheet">Copy</button></div>
+          <pre id="eval-sheet">id | input (redacted) | golden answer | v1 output | v1 pass? | v2 output | v2 pass? | failure type | notes
+1  | [email text]     | March 1       |           |          |           |          |              |
+2  | [email text]     | not stated    |           |          |           |          |              | no-answer row
+...
+
+Score row:  =COUNTIF(E2:E21,"pass")/COUNTA(A2:A21)     (v1)
+            =COUNTIF(G2:G21,"pass")/COUNTA(A2:A21)     (v2)</pre>
+        </div>
+        <h2 id="tools">When you outgrow the spreadsheet</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">The later lessons in the course use <a href="https://www.promptfoo.dev/" target="_blank" rel="noopener noreferrer">promptfoo</a>, an open-source tool that runs a test set against several prompts or models and shows the results side by side, including custom graders and model-graded rubrics. If you or your team code, that is the next step. If not, the spreadsheet already gives you the habit.</p>
+        <h2 id="proof">Turn it into career proof</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">&ldquo;Used AI to extract dates&rdquo; is a claim. &ldquo;Built a 25-case test set and raised extraction accuracy from 55% to 88% over three prompt revisions, with a human check on the remaining misses&rdquo; is evidence. Put your sheet and a before/after in a <a href="../artifacts.html#portfolio-case-study">portfolio case study</a>, and pair it with the <a href="../blog/ai-workflow-evals-human-review.html">five-minute review</a> for work that is too subjective to score by formula.</p>
+        <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);"><h3 style="font-size:1.05rem;">Is an eval the same as proofreading the output?</h3><p style="line-height:1.75;color:var(--color-text-secondary);">Proofreading checks one output. An eval checks a prompt against many inputs so you can tell whether a change helped overall.</p><h3 style="font-size:1.05rem;">How do I stop the model from grading itself too kindly?</h3><p style="line-height:1.75;color:var(--color-text-secondary);">Write the rubric as concrete yes/no questions, keep the golden answers from a human, and read a sample of the model&rsquo;s grades yourself.</p><h3 style="font-size:1.05rem;">Do I need the course?</h3><p style="line-height:1.75;color:var(--color-text-secondary); margin:0;">No, but it is worth doing if you build or own AI workflows. It is free at <a href="https://github.com/anthropics/courses/tree/master/prompt_evaluations" target="_blank" rel="noopener noreferrer">anthropics/courses</a>.</p></div>
+<div class="guide-callout" role="note" aria-label="Source credit">
+          <p style="margin:0;line-height:1.75;"><strong>Credit.</strong> The ideas on this page are adapted from Anthropic&rsquo;s free course repository, <a href="https://github.com/anthropics/courses" target="_blank" rel="noopener noreferrer">anthropics/courses</a> (&copy; Anthropic, licensed <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>), specifically the <em>Prompt evaluations</em> course. We rewrote the ideas in our own words with workplace examples. We did not copy lesson text, prompts, code, or images, and Anthropic has not reviewed or endorsed this page. See <a href="../credits.html">all credits and license notes</a>.</p>
+        </div>
+        <div class="card" style="padding:var(--space-2xl);text-align:center;">
+          <h2 style="font-size:1.35rem;margin-bottom:var(--space-md);">Pair with the fundamentals</h2>
+          <p style="line-height:1.8;color:var(--color-text-secondary);margin-bottom:var(--space-lg);">Better prompts come from the techniques. Proof that they are better comes from the eval.</p>
+          <a href="prompting-fundamentals.html" class="btn btn-primary">Prompting fundamentals</a>
+          <a href="tool-use-explained.html" class="btn btn-secondary" style="margin-left:var(--space-sm);">Tool use explained</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-brand-logo"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="32" height="32" rx="8" fill="url(#fgp)"/><path d="M18 8L26 24H10L18 8Z" fill="white" fill-opacity="0.9"/><circle cx="18" cy="22" r="3" fill="white"/><defs><linearGradient id="fgp" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg><span>AI Career Transition</span></div><p>Practical AI skills for people who already have a job.</p></div>
+        <div class="footer-column"><h4>Learn</h4><div class="footer-links"><a href="../101.html">AI 101</a><a href="../201.html">AI 201</a><a href="../prompts.html">Prompt Library</a><a href="../career.html">Career</a>
+        <a href="../use-cases.html">Use cases</a><a href="../blog.html">Blog</a></div></div>
+        <div class="footer-column"><h4>Resources</h4><div class="footer-links"><a href="../guides/">Guides</a><a href="../guides/prompting-fundamentals.html">Prompting fundamentals</a><a href="../artifacts.html">Career Artifacts</a><a href="../credits.html">Credits</a><a href="../editorial-policy.html">Editorial Policy</a></div></div>
+        <div class="footer-column"><h4>Connect</h4><div class="footer-links"><a href="../feedback.html">Feedback</a><a href="../feedback.html#contact">Contact</a></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 AI Career Transition. All rights reserved. &middot; <a href="../privacy.html">Privacy</a> &middot; <a href="../terms.html">Terms</a> &middot; <a href="../credits.html">Credits</a></p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=20260928r2" defer></script>
+</body>
+</html>
