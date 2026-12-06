@@ -437,6 +437,12 @@ def esc(s) -> str:
 
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 RETIRED_BRIEFS = {"weekly-ai-brief-2026-09-21.html"}
+# Hub refreshes that never got a separate weekly-ai-brief-*.html file.
+# Keep them on the date strip so Latest does not look like it jumped months.
+HUB_STRIP_DATES = (
+    datetime.date(2026, 11, 15),
+    datetime.date(2026, 11, 24),
+)
 _ICON_EXT = (
     '<svg class="ax-ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
     'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
@@ -496,14 +502,15 @@ def render_strip(published: datetime.date, carried: list[datetime.date]) -> str:
         head = path.read_text(encoding="utf-8", errors="ignore")[:6000].lower()
         linked = path.name not in RETIRED_BRIEFS and "noindex" not in head
         by_day[day] = f"blog/{path.name}" if linked else None
-    for day in carried:
+    for day in list(HUB_STRIP_DATES) + list(carried):
         if day < published and day not in by_day:
             by_day[day] = None
     cells = []
     for day in sorted(by_day)[-4:]:
         href = by_day[day]
+        kind = "Brief" if href else "Hub"
         label = (
-            f'<span class="ax-strip__k">Brief</span>'
+            f'<span class="ax-strip__k">{kind}</span>'
             f'<span class="ax-strip__d"><time datetime="{day.isoformat()}">{short_date(day)}</time></span>'
         )
         inner = f'<a href="{href}">{label}</a>' if href else f"<div>{label}</div>"
