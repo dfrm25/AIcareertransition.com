@@ -656,6 +656,9 @@ def hub_sources(text: str) -> list[str]:
 
 
 _KEEP_URL_MARKERS = (
+    "bringing-dots-to-more-people-in-chatgpt",
+    "expanding-the-availability-of-copilot",
+    "gemini-4-live-gemini-4-live-translate",
     "introducing-gemini-4-neon",
     "introducing-gpt-6-2-astra-sol",
     "microsoft-ignite-2026",
