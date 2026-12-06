@@ -52,6 +52,7 @@ blog/
   chatgpt-monday-reports.html
   copilot-better-model-than-auto.html
   copilot-work-iq-on-off.html
+  never-do-list-before-you-hand-off.html
   geo-basics-chatgpt-perplexity-citations.html
   how-to-change-ai-model.html
   reasoning-models-o1-vs-chatgpt.html
