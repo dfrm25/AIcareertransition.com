@@ -25,6 +25,7 @@ ROOT (public_html/)
 
 guides/
   index.html
+  core-ai-skills-at-work.html
   product-manager-ai-transition.html
 
 research/
@@ -37,6 +38,11 @@ personas/
   analytics.html
   data-science.html
   copywriting.html
+  operations.html
+  sales.html
+  finance.html
+  hr-recruiting.html
+  customer-support.html
 
 blog/
   5-prompting-best-practices.html
@@ -53,6 +59,7 @@ blog/
   copilot-better-model-than-auto.html
   copilot-work-iq-on-off.html
   never-do-list-before-you-hand-off.html
+  one-page-context-pack-for-ai.html
   geo-basics-chatgpt-perplexity-citations.html
   how-to-change-ai-model.html
   reasoning-models-o1-vs-chatgpt.html
