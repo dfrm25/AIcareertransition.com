@@ -1,5 +1,5 @@
 # AI Career Transition - LLM content map
-# Last updated: 2026-12-06
+# Last updated: 2026-12-12
 
 site: https://aicareertransition.com
 name: AI Career Transition
@@ -14,6 +14,7 @@ description: Practical AI education for professionals focused on career outcomes
 ## Core Pages
 - https://aicareertransition.com/
 - https://aicareertransition.com/career.html
+- https://aicareertransition.com/guides/core-ai-skills-at-work.html
 - https://aicareertransition.com/guides/product-manager-ai-transition.html
 - https://aicareertransition.com/research/knowledge-work-ai.html
 - https://aicareertransition.com/artifacts.html
@@ -31,6 +32,11 @@ description: Practical AI education for professionals focused on career outcomes
 - https://aicareertransition.com/personas/analytics.html
 - https://aicareertransition.com/personas/data-science.html
 - https://aicareertransition.com/personas/copywriting.html
+- https://aicareertransition.com/personas/operations.html
+- https://aicareertransition.com/personas/sales.html
+- https://aicareertransition.com/personas/finance.html
+- https://aicareertransition.com/personas/hr-recruiting.html
+- https://aicareertransition.com/personas/customer-support.html
 
 ## Current AI Workflow Updates
 - https://aicareertransition.com/blog/weekly-ai-brief-2026-10-24.html
@@ -50,6 +56,9 @@ description: Practical AI education for professionals focused on career outcomes
 - https://aicareertransition.com/blog/ai-workflow-evals-human-review.html
 - https://aicareertransition.com/blog/ai-video-generation-career-skills.html
 ## Career Proof and Evergreen Guides
+# Start with the core skills guide: eight practical AI skills for work, each with a drill and a prompt.
+- https://aicareertransition.com/blog/one-page-context-pack-for-ai.html
+- https://aicareertransition.com/blog/never-do-list-before-you-hand-off.html
 - https://aicareertransition.com/blog/ai-excel-analysis-mistakes.html
 - https://aicareertransition.com/blog/ai-skills-resume-without-sounding-fake.html
 - https://aicareertransition.com/blog/ai-career-transition-portfolio-examples.html

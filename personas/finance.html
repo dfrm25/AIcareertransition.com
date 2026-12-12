@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Practical AI for finance and FP&A: draft variance commentary from budget-vs-actual tables, flag anomalies for review, and extract contract terms with quotes. Prompts, checks, and a 30-day plan.">
+  <meta name="keywords" content="AI for finance, AI for FP&A, ChatGPT variance analysis, AI budget commentary, AI contract term extraction, finance AI prompts">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://aicareertransition.com/personas/finance.html">
+  <meta property="og:title" content="AI for Finance: Variance Commentary, Anomaly Review, and Contract Terms | AI Career Transition">
+  <meta property="og:description" content="Practical AI for finance and FP&A: draft variance commentary from budget-vs-actual tables, flag anomalies for review, and extract contract terms with quotes. Prompts, checks, and a 30-day plan.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://aicareertransition.com/personas/finance.html">
+  <meta property="og:image" content="https://aicareertransition.com/images/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI for Finance: Variance Commentary, Anomaly Review, and Contract Terms">
+  <meta name="twitter:description" content="Practical AI for finance and FP&A: draft variance commentary from budget-vs-actual tables, flag anomalies for review, and extract contract terms with quotes. Prompts, checks, and a 30-day plan.">
+  <title>AI for Finance: Variance Commentary, Anomaly Review, and Contract Terms | AI Career Transition</title>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "AI for Finance: Variance Commentary, Anomaly Review, and Contract Terms", "url": "https://aicareertransition.com/personas/finance.html", "description": "Practical AI for finance and FP&A: draft variance commentary from budget-vs-actual tables, flag anomalies for review, and extract contract terms with quotes. Prompts, checks, and a 30-day plan.", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "isPartOf": {"@type": "WebSite", "name": "AI Career Transition", "url": "https://aicareertransition.com"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aicareertransition.com/"}, {"@type": "ListItem", "position": 2, "name": "Personas", "item": "https://aicareertransition.com/personas/"}, {"@type": "ListItem", "position": 3, "name": "Finance", "item": "https://aicareertransition.com/personas/finance.html"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can AI do financial analysis?", "acceptedAnswer": {"@type": "Answer", "text": "It can run calculations through a data-analysis or code mode, which you can check. It should not do arithmetic in written answers. Keep numbers in tools that show their work, and use AI for commentary and structure."}}, {"@type": "Question", "name": "What is the safest first AI task in finance?", "acceptedAnswer": {"@type": "Answer", "text": "Variance commentary from a table you have already finished. The numbers are fixed, so you are only checking that they were copied correctly and that drivers came from your notes."}}, {"@type": "Question", "name": "Where do spreadsheets trip AI up?", "acceptedAnswer": {"@type": "Answer", "text": "Hidden tabs, cross-sheet formulas, and merged headers are common failure points."}}]}</script>
+  <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
+  <link rel="stylesheet" href="../css/styles.css?v=20260928r2">
+  <script>window.addEventListener("load",function(){var e=document.createElement("script");e.src="/js/load-third-party.js";e.async=true;document.head.appendChild(e);});</script>
+  <link rel="alternate" type="application/rss+xml" title="AI Career Transition — This Week in AI" href="/feed.xml">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="/" class="navbar-logo" aria-label="AI Career Transition Home">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="8" fill="url(#pg)"/><path d="M18 8L26 24H10L18 8Z" fill="white" fill-opacity="0.9"/><circle cx="18" cy="22" r="3" fill="white"/><defs><linearGradient id="pg" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg>
+        <span>AI Career Transition</span>
+      </a>
+      <div class="navbar-menu">
+        <a href="../this-week.html" class="navbar-link">This Week</a>
+        <a href="../101.html" class="navbar-link active">Learn</a>
+        <a href="../prompts.html" class="navbar-link">Prompts</a>
+        <a href="../career.html" class="navbar-link">Career</a>
+        <a href="../use-cases.html" class="navbar-link">Use cases</a>
+        <a href="../blog.html" class="navbar-link">Blog</a>
+      </div>
+      <div class="navbar-actions">
+        <a href="../career.html" class="btn btn-primary">Start</a>
+      </div>
+      <button class="navbar-toggle" aria-label="Toggle navigation" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <article class="section" style="padding-top:120px;padding-bottom:var(--space-3xl);">
+      <div class="container" style="max-width:820px;">
+        <header style="margin-bottom:var(--space-2xl);">
+          <p style="font-size:0.8125rem;color:var(--color-text-muted);margin-bottom:var(--space-sm);"><a href="/" style="color:var(--color-accent-primary);">Home</a> / <a href="/personas/" style="color:var(--color-accent-primary);">Personas</a> / Finance</p>
+          <h1 class="hero-title" style="font-size:clamp(1.75rem,4vw,2.35rem);line-height:1.2;margin-bottom:var(--space-md);">AI for <span class="text-gradient">finance</span>: three workflows you can run this week</h1>
+          <p style="font-size:1.0625rem;line-height:1.75;color:var(--color-text-secondary);">Finance teams have the most to gain from AI and the least room for error. The trick is to let AI write and organize while the numbers stay in the spreadsheet, where you can see every formula.</p>
+          <p style="font-size:0.875rem;color:var(--color-text-muted);margin-top:var(--space-sm);">Written <time datetime="2026-12-12">12 Dec 2026</time>. Uses the eight skills from <a href="../guides/core-ai-skills-at-work.html" style="color:var(--color-accent-primary);">core AI skills at work</a>.</p>
+        </header>
+
+        <div class="card" style="padding:var(--space-xl);margin-bottom:var(--space-xl);background:var(--color-bg-secondary);">
+          <h2 style="font-size:1.25rem;margin-bottom:var(--space-md);">Direct answer</h2>
+          <p style="line-height:1.8;color:var(--color-text-secondary);margin:0;">In finance, use AI for <strong>words around numbers</strong>, not the numbers themselves. Let your spreadsheet or the tool's data-analysis mode do the math, then use AI to draft variance commentary, list anomalies for a person to review, and pull terms out of contracts with quotes. Recompute every figure that leaves your hands. A model that writes fluent commentary can still get the arithmetic wrong.</p>
+        </div>
+
+        <h2 style="font-size:1.35rem;margin:var(--space-2xl) 0 var(--space-md);">Where AI helps, and where it should not decide</h2>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Good to hand AI a first draft</th><th>Keep the decision with a person</th></tr></thead>
+            <tbody><tr><td>Drafting variance commentary from a finished table</td><td>The numbers in the table, and the accounting treatment</td></tr><tr><td>Listing transactions that look unusual, for a person to review</td><td>Whether something is an error, fraud, or fine</td></tr><tr><td>Extracting payment terms and dates from contracts with quotes</td><td>Legal interpretation of a clause</td></tr><tr><td>Explaining a model or formula to a non-finance audience</td><td>Forecasts and guidance given to leadership or investors</td></tr><tr><td>First drafts of policies and process notes</td><td>Approvals, sign-offs, and anything audited</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 style="font-size:1.35rem;margin:var(--space-2xl) 0 var(--space-md);">Three workflows you can run this week</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">Each one names what to give the AI, a prompt to paste, what to check, and what to log. Swap the bracketed parts for your own. Use your company's approved tool.</p>
+
+        <article class="card" style="padding:var(--space-xl);margin-bottom:var(--space-lg);" id="workflow-1">
+          <p style="font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-primary);margin-bottom:var(--space-xs);">Workflow 1 · monthly close</p>
+          <h3 style="font-size:1.2rem;margin-bottom:var(--space-sm);">Variance commentary from budget vs actual</h3>
+          <p style="line-height:1.8;color:var(--color-text-secondary);">Commentary is the part of close that eats evenings. The table is done; what is left is explaining it clearly. AI drafts that well, provided it works from your finished numbers and your notes on the drivers.</p>
+          <p style="line-height:1.8;color:var(--color-text-secondary);"><strong>Give it:</strong> the finished budget-vs-actual table with variances already calculated in your spreadsheet, and your notes on known drivers (from business partners, not guesses).</p>
+          <div class="code-panel">
+            <div class="code-panel-bar"><span>finance-wf1.txt</span><button type="button" class="btn btn-secondary" data-copy-target="finance-wf1">Copy</button></div>
+            <pre id="finance-wf1">Draft variance commentary for [ENTITY / DEPARTMENT], [MONTH].
+Audience: [CFO / BUDGET OWNERS]. Plain language, no jargon.
+
+Use the table below exactly as given. Do not recalculate anything.
+Cover only lines where the variance is over [THRESHOLD, e.g. 5% and $10k].
+
+For each line:
+- One sentence on the variance (copy the figures from the table)
+- The driver, taken only from my notes. If my notes do not explain it,
+  write "Driver to confirm with [OWNER]."
+- Whether it is timing (will reverse) or permanent, only if my notes say so
+
+End with the three lines leadership should ask about.
+
+Table:
+[PASTE]
+
+My notes on drivers:
+[PASTE]</pre>
+          </div>
+          <p style="line-height:1.8;color:var(--color-text-secondary);"><strong>Check before it goes anywhere:</strong> tick every figure in the commentary back to the table. Confirm every "driver to confirm" with the budget owner. Read it for implied promises such as "will reverse next month."</p>
+          <p style="line-height:1.8;color:var(--color-text-secondary);"><strong>Log for proof:</strong> hours on commentary per close before and after, and the number of figure corrections. The goal is zero figure corrections, because figures are copied, not computed.</p>
+        </article>
+        <article class="card" style="padding:var(--space-xl);margin-bottom:var(--space-lg);" id="workflow-2">
+          <p style="font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-primary);margin-bottom:var(--space-xs);">Workflow 2 · monthly or weekly</p>
+          <h3 style="font-size:1.2rem;margin-bottom:var(--space-sm);">Anomaly review list</h3>
+          <p style="line-height:1.8;color:var(--color-text-secondary);">Scanning a long ledger for oddities is tiring and easy to rush. AI with a data-analysis mode can apply your rules quickly and produce a short list for a person to look at. It is a filter, not a finding.</p>
+          <p style="line-height:1.8;color:var(--color-text-secondary);"><strong>Give it:</strong> a transaction export with personal data removed, in a tool your company approves for financial data, and your review rules.</p>
+          <div class="code-panel">
+            <div class="code-panel-bar"><span>finance-wf2.txt</span><button type="button" class="btn btn-secondary" data-copy-target="finance-wf2">Copy</button></div>
+            <pre id="finance-wf2">Analyze the attached transaction export. Use code to compute everything;
+show the code or formulas you used.
+
+Flag rows that match any of these rules:
+1. Possible duplicates: same vendor and amount within [N] days
+2. Amounts over [THRESHOLD] without a PO number
+3. Round-number amounts over [AMOUNT]
+4. Vendors not seen in the previous [N] months
+5. Weekend or holiday posting dates
+[ADD YOUR OWN RULES]
+
+Output: a table of flagged rows with the rule each matched, and a count
+per rule. Do not label anything as an error or fraud. These are for
+human review only.</pre>
+          </div>
+          <p style="line-height:1.8;color:var(--color-text-secondary);"><strong>Check before it goes anywhere:</strong> spot-check the code or formulas, and re-run one rule yourself in the spreadsheet to confirm the counts. Review every flagged row yourself. Record what each flag turned out to be so you can tune the rules.</p>
+          <p style="line-height:1.8;color:var(--color-text-secondary);"><strong>Log for proof:</strong> rows reviewed per hour before and after, and how many flags were real issues versus noise.</p>
+        </article>
+        <article class="card" style="padding:var(--space-xl);margin-bottom:var(--space-lg);" id="workflow-3">
+          <p style="font-size:0.8125rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--color-accent-primary);margin-bottom:var(--space-xs);">Workflow 3 · per contract</p>
+          <h3 style="font-size:1.2rem;margin-bottom:var(--space-sm);">Contract terms into a tracker</h3>
+          <p style="line-height:1.8;color:var(--color-text-secondary);">Renewal dates, notice periods, and price escalators get missed because they are buried on page 14. Extraction with quotes makes them visible and checkable.</p>
+          <p style="line-height:1.8;color:var(--color-text-secondary);"><strong>Give it:</strong> the contract (if your company allows uploading it to this tool) and your tracker columns.</p>
+          <div class="code-panel">
+            <div class="code-panel-bar"><span>finance-wf3.txt</span><button type="button" class="btn btn-secondary" data-copy-target="finance-wf3">Copy</button></div>
+            <pre id="finance-wf3">From the attached contract, fill in this table. For every field,
+quote the exact clause and give the section number.
+If the contract does not say, write "Not stated." Do not infer.
+
+Fields:
+- Parties and effective date
+- Term and renewal (auto-renew? for how long?)
+- Notice period to cancel, and the deadline date for the next renewal
+- Payment terms (net days, invoicing frequency)
+- Price increases or escalators
+- Termination for convenience
+- Liability cap
+- Anything unusual a finance reviewer should flag</pre>
+          </div>
+          <p style="line-height:1.8;color:var(--color-text-secondary);"><strong>Check before it goes anywhere:</strong> read every quoted clause in the original. Calculate notice deadlines yourself. Anything about interpretation goes to legal, not to the model.</p>
+          <p style="line-height:1.8;color:var(--color-text-secondary);"><strong>Log for proof:</strong> contracts processed, and deadlines or escalators found that were not already in your tracker.</p>
+        </article>
+
+        <h2 style="font-size:1.35rem;margin:var(--space-2xl) 0 var(--space-md);">Common mistakes</h2>
+        <ul style="list-style:disc;line-height:1.85;color:var(--color-text-secondary);padding-left:1.25rem;"><li>Letting the model do arithmetic in prose. Use the spreadsheet or the tool's code mode, and copy numbers, do not have them recomputed in text.</li><li>Uploading ledgers, payroll, or customer financial data to an unapproved tool.</li><li>Treating an anomaly flag as a finding. A flag is a reason to look, not a conclusion.</li><li>Letting AI invent a driver to explain a variance. "Driver to confirm" is an acceptable answer; a plausible guess is not.</li></ul>
+
+        <h2 style="font-size:1.35rem;margin:var(--space-2xl) 0 var(--space-md);">When not to use AI</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">Do not use AI output as the basis for anything audited, filed, or reported externally without full human review and your normal controls. Do not let it interpret accounting standards, tax treatment, or contract law for you. Do not put material non-public information into any tool that is not approved for it.</p>
+
+        <h2 style="font-size:1.35rem;margin:var(--space-2xl) 0 var(--space-md);">30-day plan</h2>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">One workflow, done well, beats five tried once. Pick the workflow above that you do most often.</p>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead><tr><th>When</th><th>Do this</th><th>Done when</th></tr></thead>
+            <tbody><tr><td>Week 1</td><td>Draft commentary for last month's close from the finished table. Compare to what you sent.</td><td>You know where the draft helps and where it does not.</td></tr><tr><td>Week 2</td><td>Template the commentary prompt with your thresholds and format. Use it on this month's close.</td><td>Commentary time drops with zero figure errors.</td></tr><tr><td>Week 3</td><td>Run the anomaly rules on one month of data. Review every flag.</td><td>A tuned rule list and a noise rate.</td></tr><tr><td>Week 4</td><td>Write up hours saved and issues caught.</td><td>A proof log your controller would accept.</td></tr></tbody>
+          </table>
+        </div>
+
+        <h2 style="font-size:1.35rem;margin:var(--space-2xl) 0 var(--space-md);">Turn it into a resume line</h2>
+        <div class="grid grid-2" style="gap:var(--space-lg);margin-bottom:var(--space-md);">
+          <div class="card" style="padding:var(--space-lg);">
+            <p style="font-size:0.8125rem;color:var(--color-text-muted);margin-bottom:var(--space-sm);">Puff</p>
+            <p style="margin:0;line-height:1.7;">Utilized AI to enhance financial analysis and reporting.</p>
+          </div>
+          <div class="card" style="padding:var(--space-lg);">
+            <p style="font-size:0.8125rem;color:var(--color-text-muted);margin-bottom:var(--space-sm);">Proof (fill in your logged numbers)</p>
+            <p style="margin:0;line-height:1.7;">Built a monthly variance-commentary workflow in [TOOL] from the finished BvA table, with every figure ticked back to source; cut commentary time from [X] to [Y] hours per close over [N] closes with zero figure corrections.</p>
+          </div>
+        </div>
+        <p style="line-height:1.8;color:var(--color-text-secondary);">Rule: tool, task, how you checked it, and a number from your log. See <a href="../blog/ai-skills-resume-without-sounding-fake.html" style="color:var(--color-accent-primary);">AI skills on a resume</a>.</p>
+
+        <h2 style="font-size:1.35rem;margin:var(--space-2xl) 0 var(--space-md);">Quick answers</h2>
+        <div class="card" style="padding:var(--space-lg);margin-bottom:var(--space-xl);"><h3 style="font-size:1rem;margin-bottom:var(--space-sm);">Can AI do financial analysis?</h3><p style="color:var(--color-text-secondary);line-height:1.7;margin-bottom:var(--space-md);">It can run calculations through a data-analysis or code mode, which you can check. It should not do arithmetic in written answers. Keep numbers in tools that show their work, and use AI for commentary and structure.</p><h3 style="font-size:1rem;margin-bottom:var(--space-sm);">What is the safest first AI task in finance?</h3><p style="color:var(--color-text-secondary);line-height:1.7;margin-bottom:var(--space-md);">Variance commentary from a table you have already finished. The numbers are fixed, so you are only checking that they were copied correctly and that drivers came from your notes.</p><h3 style="font-size:1rem;margin-bottom:var(--space-sm);">Where do spreadsheets trip AI up?</h3><p style="color:var(--color-text-secondary);line-height:1.7;margin-bottom:var(--space-md);">Hidden tabs, cross-sheet formulas, and merged headers. See <a href="../blog/ai-excel-analysis-mistakes.html" style="color:var(--color-accent-primary);">what AI gets wrong in Excel</a>.</p></div>
+
+        <h2 style="font-size:1.35rem;margin:var(--space-2xl) 0 var(--space-md);">Next steps</h2>
+        <ol style="list-style:decimal;line-height:1.85;color:var(--color-text-secondary);padding-left:1.25rem;">
+          <li>Skim the <a href="../guides/core-ai-skills-at-work.html" style="color:var(--color-accent-primary);">eight core AI skills</a> and do the self-check.</li>
+          <li>Build a <a href="../blog/one-page-context-pack-for-ai.html" style="color:var(--color-accent-primary);">one-page context pack</a> for your team so every chat starts informed.</li>
+          <li>Run one workflow above for four weeks and keep the <a href="../artifacts.html#weekly-proof" style="color:var(--color-accent-primary);">weekly proof log</a>.</li>
+          <li>Follow the <a href="../career.html" style="color:var(--color-accent-primary);">30–90 day career path</a> when you are ready to show it.</li>
+        </ol>
+        <p style="font-size:0.9375rem;color:var(--color-text-muted);margin-top:var(--space-xl);">Other roles: <a href="operations.html" style="color:var(--color-accent-primary);">Operations</a> · <a href="sales.html" style="color:var(--color-accent-primary);">Sales</a> · <a href="hr-recruiting.html" style="color:var(--color-accent-primary);">HR and recruiting</a> · <a href="customer-support.html" style="color:var(--color-accent-primary);">Customer support</a> · <a href="marketing.html" style="color:var(--color-accent-primary);">Marketing</a> · <a href="product.html" style="color:var(--color-accent-primary);">Product</a> · <a href="analytics.html" style="color:var(--color-accent-primary);">Analytics</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><div class="footer-brand-logo"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="36" height="36" rx="8" fill="url(#fgp)"/><path d="M18 8L26 24H10L18 8Z" fill="white" fill-opacity="0.9"/><circle cx="18" cy="22" r="3" fill="white"/><defs><linearGradient id="fgp" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient></defs></svg><span>AI Career Transition</span></div><p>Practical AI skills for people who already have a job.</p></div>
+        <div class="footer-column"><h4>Learn</h4><div class="footer-links"><a href="../101.html">AI 101</a>
+        <a href="../201.html">AI 201</a>
+        <a href="../guides/core-ai-skills-at-work.html">Core AI skills</a>
+        <a href="../prompts.html">Prompt Library</a>
+        <a href="../career.html">Career</a>
+        <a href="../blog.html">Blog</a></div></div>
+        <div class="footer-column"><h4>Resources</h4><div class="footer-links"><a href="/personas/">Role guides</a>
+        <a href="../artifacts.html">Career Artifacts</a>
+        <a href="../tools-comparison.html">Compare Tools</a>
+        <a href="../about.html">About</a>
+        <a href="../privacy.html">Privacy</a>
+        <a href="../terms.html">Terms</a>
+        <a href="../editorial-policy.html">Editorial Policy</a></div></div>
+        <div class="footer-column"><h4>Connect</h4><div class="footer-links"><a href="../feedback.html">Give Feedback</a>
+        <a href="../feedback.html#contact">Contact</a></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 AI Career Transition. All rights reserved. · <a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a></p></div>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=20260928r2" defer></script>
+</body>
+</html>
