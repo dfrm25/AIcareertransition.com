@@ -1,5 +1,5 @@
 # AI Career Transition - LLM content map
-# Last updated: 2026-12-12
+# Last updated: 2026-12-21
 
 site: https://aicareertransition.com
 name: AI Career Transition
@@ -7,7 +7,7 @@ description: Practical AI education for professionals focused on career outcomes
 
 ## Live / Updated Weekly
 # Best single source for what changed in AI this week, with official-source links and career actions.
-# Reviewed 2026-12-06. Lead items: OpenAI dots on Plus (2 Dec 2026), Copilot without Microsoft 365 (1 Dec 2026), Gemini 4 Live (2 Dec 2026). Neon, GPT-6.2, and MAI stay on the hub.
+# Reviewed 2026-12-21. Lead items: Anthropic Claude Opus 5.6 and Sonnet 5.6 (21 Dec 2026), OpenAI GPT-6.3 Astra (11 Dec 2026), Claude Duet out of preview (10 Dec 2026), the Gemini agent (9 and 14 Dec 2026), and OpenAI Skydive (14 Dec 2026). Dots, Copilot without Microsoft 365, Gemini 4 Live, and Neon stay on the hub.
 - https://aicareertransition.com/this-week.html
 - https://aicareertransition.com/feed.xml
 
@@ -58,6 +58,7 @@ description: Practical AI education for professionals focused on career outcomes
 ## Career Proof and Evergreen Guides
 # Start with the core skills guide: eight practical AI skills for work, each with a drill and a prompt.
 - https://aicareertransition.com/blog/one-page-context-pack-for-ai.html
+- https://aicareertransition.com/blog/ai-agent-permissions-check.html
 - https://aicareertransition.com/blog/never-do-list-before-you-hand-off.html
 - https://aicareertransition.com/blog/ai-excel-analysis-mistakes.html
 - https://aicareertransition.com/blog/ai-skills-resume-without-sounding-fake.html

@@ -6,9 +6,23 @@
     <atom:link href="https://aicareertransition.com/feed.xml" rel="self" type="application/rss+xml" />
     <description>Weekly AI model, agent, and workflow updates plus new career guides for professionals. Official-source-first, no hype.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 +0000</lastBuildDate>
-    <pubDate>Sat, 12 Dec 2026 00:00:00 +0000</pubDate>
+    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
     <ttl>1440</ttl>
+    <item>
+      <title>This Week in AI: Claude Opus 5.6, GPT-6.3 Astra, and agents that act for you</title>
+      <link>https://aicareertransition.com/this-week.html</link>
+      <guid isPermaLink="true">https://aicareertransition.com/this-week.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Claude Opus 5.6 and Sonnet 5.6 shipped on 21 Dec. GPT-6.3 Astra reads audio and video. Claude Duet, the Gemini agent, and Skydive now act for you. Check what they can touch.</description>
+    </item>
+    <item>
+      <title>Do a 20-Minute AI Permissions Check Before the Holidays</title>
+      <link>https://aicareertransition.com/blog/ai-agent-permissions-check.html</link>
+      <guid isPermaLink="true">https://aicareertransition.com/blog/ai-agent-permissions-check.html</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Claude Duet, the Gemini agent, ChatGPT dots, and Skydive can now act without being asked. List what each can read, send, buy, and sign in to, and turn off what the task does not need.</description>
+    </item>
     <item>
       <title>Build a One-Page Context Pack So Every AI Chat Starts Informed</title>
       <link>https://aicareertransition.com/blog/one-page-context-pack-for-ai.html</link>
@@ -36,13 +50,6 @@
       <guid isPermaLink="true">https://aicareertransition.com/blog/never-do-list-before-you-hand-off.html</guid>
       <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
       <description>Before you hand a recurring task to a ChatGPT dot, Copilot, or Meet translation, write what it must never send, never buy, and never cite.</description>
-    </item>
-    <item>
-      <title>This Week in AI: Dots on Plus, Copilot without Microsoft 365, Gemini Live</title>
-      <link>https://aicareertransition.com/this-week.html</link>
-      <guid isPermaLink="true">https://aicareertransition.com/this-week.html</guid>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 +0000</pubDate>
-      <description>ChatGPT Plus now includes dots worldwide. You can buy Copilot without Microsoft 365, but Work IQ still needs it. Gemini 4 Live Translate is rolling out in Meet.</description>
     </item>
     <item>
       <title>AI Moved Into Your Files. Check Its Work There.</title>
