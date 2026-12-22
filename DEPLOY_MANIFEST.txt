@@ -60,6 +60,7 @@ blog/
   copilot-work-iq-on-off.html
   never-do-list-before-you-hand-off.html
   one-page-context-pack-for-ai.html
+  ai-agent-permissions-check.html
   geo-basics-chatgpt-perplexity-citations.html
   how-to-change-ai-model.html
   reasoning-models-o1-vs-chatgpt.html

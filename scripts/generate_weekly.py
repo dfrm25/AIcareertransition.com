@@ -663,6 +663,16 @@ def hub_sources(text: str) -> list[str]:
 
 
 _KEEP_URL_MARKERS = (
+    "claude-opus-5-6-and-sonnet-5-6",
+    "introducing-gpt-live-1-2",
+    "introducing-gemini-helium",
+    "your-plugins-available-across-all-apps",
+    "new-gemini-agent",
+    "meet-skydive",
+    "introducing-gpt-6-3-astra",
+    "claude-duet-out-of-research-preview",
+    "gemini-agent-expansion",
+    "nano-banana-3",
     "bringing-dots-to-more-people-in-chatgpt",
     "expanding-the-availability-of-copilot",
     "gemini-4-live-gemini-4-live-translate",
@@ -682,7 +692,10 @@ _KEEP_URL_MARKERS = (
 def kept_terra_card(text: str, incoming_sources: list[str]) -> str:
     """Pinned cards the new brief did not already include.
 
-    The daily rewrite replaces the updates block. Pinned cards, including Gemini 4 Neon, GPT-6.2 Astra and Sol, the Ignite MAI models,
+    The daily rewrite replaces the updates block. Pinned cards, including the
+    21 Dec hub's Claude Opus 5.6, GPT-6.3 Astra, GPT-Live-1.2, Skydive, Gemini
+    Helium, both Gemini agent launches, Claude Duet, Nano Banana 3, and Copilot
+    plugins, plus Gemini 4 Neon, GPT-6.2 Astra and Sol, the Ignite MAI models,
     Terra, Images 2.6, Fable 5.2, Carbon, Hydrogen, ChatGPT Wallet, and
     Gemini's Google Wallet connection, are removed from a new payload by the
     already-on-the-hub check, so those cards are copied forward or the
